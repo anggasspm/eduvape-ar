@@ -1,0 +1,354 @@
+{
+  "app": {
+    "judul": "EduVape AR",
+    "subjudul": "Media Edukasi Augmented Reality Pencegahan Rokok Elektrik (Vape) bagi Remaja",
+    "versi": "1.1.0",
+    "targetAR": {
+      "mindFile": "assets/targets/target.mind",
+      "previewImage": "assets/targets/target-ar.png",
+      "demoMindFile": "https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.mind",
+      "demoPreviewUrl": "https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.png"
+    },
+    "kuesioner": {
+      "aktif": false,
+      "judul": "Kuesioner Penelitian (Posttest)",
+      "deskripsi": "Jika penelitian menggunakan kuesioner lanjutan, peneliti dapat mengaktifkan tautan ini di data/materi.json.",
+      "url": ""
+    },
+    "catatanPrivasi": "Media ini tidak mengumpulkan data pribadi dan tidak merekam atau mengunggah gambar dari kamera perangkat Anda.",
+    "catatanEtika": "Model 3D bersifat ilustratif edukatif dan bukan alat diagnosis medis."
+  },
+  "materi": [
+    {
+      "id": "definisi-vape",
+      "kategori": "Dasar Pengetahuan",
+      "judul": "Apa Itu Vape dan Apa Saja Kandungannya?",
+      "labelAR": "Perangkat Vape & Aerosol",
+      "ringkasan": "Rokok elektrik (vape atau pod) adalah perangkat elektronik bertenaga baterai yang memanaskan cairan (e-liquid) menjadi aerosol untuk dihirup. Aerosol vape bukan sekadar uap air biasa, melainkan campuran partikel kimia halus yang masuk langsung ke saluran pernapasan.",
+      "poinPenting": [
+        "Nikotin: zat adiktif yang memicu ketergantungan, termasuk pada sebagian produk yang mengklaim kadar rendah atau tanpa label nikotin yang jelas.",
+        "Propilen glikol & gliserin nabati: pelarut cairan yang saat dipanaskan dapat membentuk senyawa iritan seperti formaldehida dan akrolein.",
+        "Perisa (flavoring): bahan perasa buah atau manis yang aman dikonsumsi lewat makanan belum tentu aman bila dipanaskan dan dihirup ke paru-paru.",
+        "Partikel ultrahalus & logam berat: kumparan pemanas (coil) dapat melepaskan jejak logam seperti nikel, timah, atau timbal ke dalam aerosol."
+      ],
+      "model": {
+        "modePerbandingan": false,
+        "utama": {
+          "file": "assets/models/vape-device.glb",
+          "label": "Ilustrasi Perangkat Vape & Aerosol",
+          "deskripsi": "Menunjukkan mouthpiece, tangki cairan (e-liquid), kumparan pemanas (coil), baterai, serta partikel aerosol yang dihasilkan."
+        },
+        "skalaAR": "0.55 0.55 0.55",
+        "posisiAR": "0 0.05 0",
+        "rotasiAR": "0 0 0"
+      },
+      "video": {
+        "youtubeId": "",
+        "judul": "Mengenal Apa Itu Rokok Elektrik (Vape) dan Kandungannya",
+        "durasi": "±3 menit",
+        "ringkasanCadangan": "Vape memanaskan cairan berisi nikotin, pelarut kimia, dan perisa menjadi aerosol halus—bukan uap air murni. Kandungan inilah yang membuat vape tetap berisiko bagi kesehatan remaja.",
+        "tautanCadangan": "https://ayosehat.kemkes.go.id/",
+        "pencarianYoutube": "https://www.youtube.com/results?search_query=bahaya+vape+rokok+elektrik+kemenkes"
+      },
+      "kuis": {
+        "pertanyaan": "Apakah uap yang keluar dari rokok elektrik (vape) hanya berupa uap air biasa yang aman dihirup?",
+        "pilihan": [
+          "Ya, karena tidak melalui proses pembakaran tembakau",
+          "Tidak, itu adalah aerosol berisi partikel kimia halus, nikotin, perisa, dan jejak logam berat",
+          "Ya, selama cairannya menggunakan rasa buah"
+        ],
+        "jawabanBenar": 1,
+        "penjelasan": "Tepat. Aerosol vape bukan uap air murni, melainkan campuran partikel ultrahalus, nikotin, senyawa iritan hasil pemanasan pelarut, dan jejak logam berat."
+      },
+      "sumber": [
+        {
+          "lembaga": "Kementerian Kesehatan RI (Ayo Sehat)",
+          "judul": "Bahaya Rokok Elektrik (Vape) bagi Kesehatan",
+          "tahun": "2023",
+          "url": "https://ayosehat.kemkes.go.id/"
+        },
+        {
+          "lembaga": "World Health Organization (WHO)",
+          "judul": "Tobacco: E-cigarettes — Questions and Answers",
+          "tahun": "2024",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"
+        },
+        {
+          "lembaga": "Centers for Disease Control and Prevention (CDC)",
+          "judul": "About Electronic Cigarettes (E-Cigarettes)",
+          "tahun": "2024",
+          "url": "https://www.cdc.gov/tobacco/e-cigarettes/about.html"
+        }
+      ],
+      "kreditAset": "Model 3D ilustratif internal (EduVape AR, bebas royalti)."
+    },
+    {
+      "id": "dampak-paru",
+      "kategori": "Dampak Organ Tubuh",
+      "judul": "Dampak Vape pada Paru-Paru",
+      "labelAR": "Perbandingan Paru-Paru",
+      "ringkasan": "Paru-paru adalah organ pertama yang menerima paparan langsung aerosol panas dari vape. Partikel kimia halus dapat mengiritasi saluran napas dan mengganggu pertukaran oksigen yang dibutuhkan tubuh saat belajar dan beraktivitas.",
+      "poinPenting": [
+        "Iritasi saluran napas memicu batuk berulang, tenggorokan kering, sesak napas, dan meningkatnya produksi lendir.",
+        "Senyawa perisa tertentu (seperti diasetil) dikaitkan dengan kerusakan saluran napas kecil yang bersifat permanen.",
+        "Penggunaan vape dikaitkan dengan peningkatan risiko gejala asma, bronkitis, serta cedera paru akut akibat produk rokok elektrik (EVALI).",
+        "Menurunkan kapasitas napas dan daya tahan fisik, termasuk saat berolahraga."
+      ],
+      "model": {
+        "modePerbandingan": true,
+        "sehat": {
+          "file": "assets/models/paru-sehat.glb",
+          "label": "Paru-Paru Sehat",
+          "deskripsi": "Saluran bronkus terbuka lapang dan jaringan paru bersih untuk pertukaran oksigen optimal."
+        },
+        "terdampak": {
+          "file": "assets/models/paru-terdampak.glb",
+          "label": "Paru-Paru Terdampak Vape",
+          "deskripsi": "Ilustrasi iritasi jaringan, penyempitan saluran napas, dan titik peradangan akibat paparan aerosol kimia berulang."
+        },
+        "skalaAR": "0.52 0.52 0.52",
+        "posisiAR": "0 0.05 0",
+        "rotasiAR": "0 0 0"
+      },
+      "video": {
+        "youtubeId": "",
+        "judul": "Bagaimana Aerosol Vape Memengaruhi Paru-Paru?",
+        "durasi": "±3 menit",
+        "ringkasanCadangan": "Partikel halus aerosol vape masuk hingga ke kantung udara kecil (alveoli), memicu iritasi, mengurangi efisiensi oksigen, dan meningkatkan risiko gangguan pernapasan.",
+        "tautanCadangan": "https://www.cdc.gov/tobacco/e-cigarettes/health-effects.html",
+        "pencarianYoutube": "https://www.youtube.com/results?search_query=dampak+vape+pada+paru+paru+edukasi+kesehatan"
+      },
+      "kuis": {
+        "pertanyaan": "Apa salah satu risiko gangguan paru-paru yang dikaitkan dengan paparan aerosol vape?",
+        "pilihan": [
+          "Peningkatan kapasitas oksigen saat berolahraga",
+          "Iritasi saluran napas, memperburuk asma, hingga risiko cedera paru akut (EVALI)",
+          "Membersihkan lendir di saluran bronkus"
+        ],
+        "jawabanBenar": 1,
+        "penjelasan": "Benar. Partikel kimia halus dari vape dapat mengiritasi saluran pernapasan, memperberat asma/bronkitis, dan berisiko memicu cedera paru akut (EVALI)."
+      },
+      "sumber": [
+        {
+          "lembaga": "Centers for Disease Control and Prevention (CDC)",
+          "judul": "Health Effects of Vaping",
+          "tahun": "2024",
+          "url": "https://www.cdc.gov/tobacco/e-cigarettes/health-effects.html"
+        },
+        {
+          "lembaga": "Kementerian Kesehatan RI",
+          "judul": "Waspada Cedera Paru Akibat Penggunaan Rokok Elektrik",
+          "tahun": "2023",
+          "url": "https://ayosehat.kemkes.go.id/"
+        },
+        {
+          "lembaga": "World Health Organization (WHO)",
+          "judul": "Electronic Nicotine and Non-Nicotine Delivery Systems: A Brief",
+          "tahun": "2023",
+          "url": "https://www.who.int/publications"
+        }
+      ],
+      "kreditAset": "Model 3D ilustratif paru sehat & terdampak (internal EduVape AR)."
+    },
+    {
+      "id": "dampak-jantung-otak",
+      "kategori": "Dampak Organ Tubuh",
+      "judul": "Dampak Vape pada Jantung dan Otak Remaja",
+      "labelAR": "Jantung & Otak Remaja",
+      "ringkasan": "Otak manusia terus berkembang hingga sekitar usia 25 tahun. Paparan nikotin dari vape pada masa remaja dapat mengubah sirkuit otak yang mengatur perhatian, belajar, suasana hati, serta meningkatkan beban kerja jantung.",
+      "poinPenting": [
+        "Jantung & pembuluh darah: nikotin meningkatkan detak jantung, menyempitkan pembuluh darah, dan menaikkan tekanan darah secara akut.",
+        "Perkembangan otak remaja: paparan nikotin dapat mengganggu koneksi sinapsis di korteks prefrontal yang berperan dalam konsentrasi dan pengendalian impuls.",
+        "Risiko ketergantungan: otak remaja lebih rentan mengalami adiksi nikotin, sehingga lebih sulit berhenti dan lebih berisiko beralih ke rokok tembakau.",
+        "Suasana hati & stres: saat efek nikotin habis, muncul gejala putus zat seperti gelisah, mudah marah, dan sulit fokus."
+      ],
+      "model": {
+        "modePerbandingan": true,
+        "sehat": {
+          "file": "assets/models/jantung-otak-sehat.glb",
+          "label": "Jantung & Otak Sehat",
+          "deskripsi": "Aliran darah dan aktivitas sirkuit fokus otak berjalan seimbang tanpa stimulasi nikotin berlebih."
+        },
+        "terdampak": {
+          "file": "assets/models/jantung-otak-terdampak.glb",
+          "label": "Jantung & Otak Terdampak Nikotin",
+          "deskripsi": "Ilustrasi tekanan berlebih pada sistem kardiovaskular dan aktivasi jalur adiksi pada otak remaja yang sedang berkembang."
+        },
+        "skalaAR": "0.52 0.52 0.52",
+        "posisiAR": "0 0.05 0",
+        "rotasiAR": "0 0 0"
+      },
+      "video": {
+        "youtubeId": "",
+        "judul": "Efek Nikotin Vape pada Otak dan Jantung Remaja",
+        "durasi": "±3 menit",
+        "ringkasanCadangan": "Nikotin memicu lonjakan adrenalin yang membebani jantung sekaligus membajak sistem dopamin pada otak remaja yang masih berkembang hingga usia 25 tahun.",
+        "tautanCadangan": "https://www.cdc.gov/tobacco/e-cigarettes/youth.html",
+        "pencarianYoutube": "https://www.youtube.com/results?search_query=dampak+nikotin+vape+pada+otak+remaja+jantung"
+      },
+      "kuis": {
+        "pertanyaan": "Mengapa remaja lebih rentan terhadap efek nikotin dari vape dibandingkan orang dewasa?",
+        "pilihan": [
+          "Karena otak remaja masih terus berkembang hingga sekitar usia 25 tahun, terutama bagian fokus dan kontrol impuls",
+          "Karena remaja tidak bisa merasakan rasa manis pada cairan vape",
+          "Karena jantung remaja berdetak lebih lambat dari orang dewasa"
+        ],
+        "jawabanBenar": 0,
+        "penjelasan": "Tepat. Korteks prefrontal otak masih berkembang hingga sekitar usia 25 tahun, sehingga paparan nikotin lebih mudah mengganggu perhatian, belajar, dan memicu adiksi."
+      },
+      "sumber": [
+        {
+          "lembaga": "Centers for Disease Control and Prevention (CDC)",
+          "judul": "E-Cigarette Use Among Youth",
+          "tahun": "2024",
+          "url": "https://www.cdc.gov/tobacco/e-cigarettes/youth.html"
+        },
+        {
+          "lembaga": "World Health Organization (WHO)",
+          "judul": "Urgent Action Needed to Protect Children and Prevent the Uptake of E-Cigarettes",
+          "tahun": "2023",
+          "url": "https://www.who.int/news/item/14-12-2023-urgent-action-needed-to-protect-children-and-prevent-the-uptake-of-e-cigarettes"
+        },
+        {
+          "lembaga": "American Heart Association",
+          "judul": "Cardiopulmonary Impact of Electronic Cigarettes",
+          "tahun": "2023",
+          "url": "https://www.heart.org/"
+        }
+      ],
+      "kreditAset": "Model 3D ilustratif jantung & otak sehat vs terdampak (internal EduVape AR)."
+    },
+    {
+      "id": "kesehatan-reproduksi",
+      "kategori": "Kesehatan Reproduksi",
+      "judul": "Dampak Vape terhadap Kesehatan Reproduksi",
+      "labelAR": "Kesehatan Reproduksi",
+      "ringkasan": "Kesehatan reproduksi adalah bagian penting dari masa depan setiap remaja. Berbagai penelitian menunjukkan bahwa paparan nikotin, bahan kimia perisa, dan jejak logam berat dari aerosol vape dapat memicu stres oksidatif yang berisiko mengganggu sistem hormon dan kesuburan jangka panjang.",
+      "poinPenting": [
+        "Stres oksidatif & pembuluh darah: nikotin dapat mempersempit aliran darah halus dan merusak sel melalui peningkatan radikal bebas.",
+        "Pada laki-laki: paparan nikotin dan senyawa toksik dari rokok elektrik dalam studi ilmiah dikaitkan dengan potensi penurunan kualitas serta jumlah sperma dan gangguan keseimbangan hormon reproduksi.",
+        "Pada perempuan: paparan nikotin berisiko mengganggu regulasi hormon reproduksi, siklus menstruasi, dan berbahaya bagi perkembangan janin jika terpapar saat kehamilan di masa mendatang.",
+        "Menjaga tubuh bebas dari nikotin sejak remaja membantu melindungi kesehatan reproduksi secara menyeluruh di masa dewasa."
+      ],
+      "catatanPeninjauan": "Draft materi edukasi kesehatan reproduksi remaja — disarankan ditinjau oleh dosen pembimbing atau tenaga kesehatan sebelum uji lapangan.",
+      "model": {
+        "modePerbandingan": true,
+        "sehat": {
+          "file": "assets/models/reproduksi-sehat.glb",
+          "label": "Keseimbangan Sel & Hormon Sehat",
+          "deskripsi": "Ilustrasi edukatif sel sehat terlindungi dengan keseimbangan hormon dan aliran darah yang baik."
+        },
+        "terdampak": {
+          "file": "assets/models/reproduksi-terdampak.glb",
+          "label": "Paparan Stres Oksidatif & Toksin",
+          "deskripsi": "Ilustrasi edukatif paparan partikel toksik & stres oksidatif akibat nikotin serta logam berat yang berisiko mengganggu kesehatan sel."
+        },
+        "skalaAR": "0.52 0.52 0.52",
+        "posisiAR": "0 0.05 0",
+        "rotasiAR": "0 0 0"
+      },
+      "video": {
+        "youtubeId": "",
+        "judul": "Menjaga Kesehatan Reproduksi Remaja dari Paparan Nikotin",
+        "durasi": "±3 menit",
+        "ringkasanCadangan": "Paparan nikotin dan senyawa kimia aerosol vape dapat memicu stres oksidatif dan mengganggu keseimbangan hormon, sehingga menghindari vape sejak dini melindungi kesehatan reproduksi jangka panjang.",
+        "tautanCadangan": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes",
+        "pencarianYoutube": "https://www.youtube.com/results?search_query=dampak+rokok+elektrik+vape+kesehatan+reproduksi"
+      },
+      "kuis": {
+        "pertanyaan": "Bagaimana paparan nikotin dan senyawa kimia vape dapat memengaruhi kesehatan reproduksi?",
+        "pilihan": [
+          "Memicu stres oksidatif dan mengganggu aliran darah serta keseimbangan hormon",
+          "Hanya berdampak pada paru-paru dan tidak pernah mencapai pembuluh darah",
+          "Membantu menstabilkan hormon pada usia remaja"
+        ],
+        "jawabanBenar": 0,
+        "penjelasan": "Benar. Nikotin dan jejak zat toksik dalam aerosol vape masuk ke aliran darah, dapat meningkatkan stres oksidatif, dan berisiko mengganggu keseimbangan hormon serta kualitas sel reproduksi."
+      },
+      "sumber": [
+        {
+          "lembaga": "World Health Organization (WHO)",
+          "judul": "Tobacco: E-cigarettes & Health Risks",
+          "tahun": "2024",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"
+        },
+        {
+          "lembaga": "Centers for Disease Control and Prevention (CDC)",
+          "judul": "E-Cigarettes and Pregnancy / Reproductive Health Risks",
+          "tahun": "2024",
+          "url": "https://www.cdc.gov/tobacco/e-cigarettes/health-effects.html"
+        },
+        {
+          "lembaga": "Kementerian Kesehatan RI",
+          "judul": "Pedoman Edukasi Kesehatan Reproduksi Remaja & Pengendalian Tembakau",
+          "tahun": "2023",
+          "url": "https://ayosehat.kemkes.go.id/"
+        }
+      ],
+      "kreditAset": "Model 3D simbol edukatif ramah remaja (internal EduVape AR)."
+    },
+    {
+      "id": "cara-pencegahan",
+      "kategori": "Aksi & Pencegahan",
+      "judul": "Cara Pencegahan dan Strategi Menolak Vape",
+      "labelAR": "Perisai Pencegahan",
+      "ringkasan": "Mencegah penggunaan vape dimulai dari kesadaran diri, mengenali strategi pemasaran yang menargetkan remaja, dan memiliki cara yang nyaman namun tegas untuk menolak ajakan teman sebaya.",
+      "poinPenting": [
+        "Kenali mitos vs fakta: rasa manis dan desain warna-warni bukan berarti vape aman atau bebas bahan berbahaya.",
+        "Latih kalimat penolakan asertif: misalnya 'Nggak dulu, aku lagi jaga napas buat olahraga' atau 'Makasih, aku nggak pakai vape'.",
+        "Kelola stres dengan cara sehat: olahraga, musik, hobi, tidur cukup, atau bercerita ke teman/keluarga yang dipercaya.",
+        "Pilih lingkungan suportif dan jangan ragu mencari bantuan konseling jika sudah terlanjur mencoba (Layanan Quitline Berhenti Merokok Kemenkes RI: 0-800-177-6565)."
+      ],
+      "model": {
+        "modePerbandingan": false,
+        "utama": {
+          "file": "assets/models/perisai-pencegahan.glb",
+          "label": "Perisai Pilihan Sehat Bebas Vape",
+          "deskripsi": "Simbol 3D perlindungan diri: pengetahuan faktual, sikap tegas menolak tekanan sebaya, dan gaya hidup aktif bebas nikotin."
+        },
+        "skalaAR": "0.55 0.55 0.55",
+        "posisiAR": "0 0.05 0",
+        "rotasiAR": "0 0 0"
+      },
+      "video": {
+        "youtubeId": "",
+        "judul": "Tips Menolak Ajakan Vape dan Menjaga Gaya Hidup Sehat",
+        "durasi": "±3 menit",
+        "ringkasanCadangan": "Kamu tetap bisa percaya diri dan diterima dalam pergaulan tanpa vape. Gunakan kalimat penolakan singkat yang tegas, salurkan stres lewat aktivitas positif, dan manfaatkan layanan Quitline Kemenkes bila butuh bantuan berhenti.",
+        "tautanCadangan": "https://ayosehat.kemkes.go.id/",
+        "pencarianYoutube": "https://www.youtube.com/results?search_query=cara+mencegah+berhenti+vape+remaja+kemenkes"
+      },
+      "kuis": {
+        "pertanyaan": "Jika teman mengajak mencoba vape, langkah asertif mana yang paling sehat untuk dilakukan?",
+        "pilihan": [
+          "Mencoba sekali saja agar tidak dianggap berbeda",
+          "Menolak secara tenang dan tegas dengan alasan pribadi, lalu mengalihkan ke aktivitas lain",
+          "Menerima vape selama tidak ada tulisan nikotin di kemasannya"
+        ],
+        "jawabanBenar": 1,
+        "penjelasan": "Tepat. Penolakan yang tenang, singkat, dan tegas menjaga kesehatan sekaligus mempertahankan rasa percaya diri dalam pergaulan."
+      },
+      "sumber": [
+        {
+          "lembaga": "Kementerian Kesehatan RI",
+          "judul": "Layanan Konseling Upaya Berhenti Merokok (Quitline 0-800-177-6565)",
+          "tahun": "2023",
+          "url": "https://ayosehat.kemkes.go.id/"
+        },
+        {
+          "lembaga": "Centers for Disease Control and Prevention (CDC)",
+          "judul": "Preventing Youth E-Cigarette Use & Quitting Resources",
+          "tahun": "2024",
+          "url": "https://www.cdc.gov/tobacco/e-cigarettes/youth.html"
+        },
+        {
+          "lembaga": "World Health Organization (WHO)",
+          "judul": "Youth Tobacco Prevention Toolkit",
+          "tahun": "2024",
+          "url": "https://www.who.int/campaigns/world-no-tobacco-day"
+        }
+      ],
+      "kreditAset": "Model 3D perisai pencegahan (internal EduVape AR)."
+    }
+  ]
+}

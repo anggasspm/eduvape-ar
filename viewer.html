@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mode 3D Interaktif — EduVape AR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="app-shell">
+  <!-- Ruang 3D Interaktif -->
+  <div id="viewerStage" class="stage-container" aria-label="Tampilan Model 3D Interaktif"></div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <a href="./index.html" class="hud-pill">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Beranda
+    </a>
+    <span class="hud-pill">
+      <span class="status-dot found"></span>
+      <span>Mode 3D Tanpa Kamera</span>
+    </span>
+    <div class="hud-group">
+      <a href="./ar.html" class="hud-pill" title="Beralih ke Mode Kamera AR">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        AR
+      </a>
+      <a href="./bantuan.html" class="hud-pill hud-icon-btn" title="Bantuan" aria-label="Bantuan">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Kontrol 3D di kanan atas (Zoom, Rotasi, Reset) -->
+  <div class="stage-controls" aria-label="Kontrol tampilan 3D">
+    <button type="button" id="btnZoomIn" class="hud-pill hud-icon-btn" title="Perbesar model" aria-label="Perbesar model">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button type="button" id="btnZoomOut" class="hud-pill hud-icon-btn" title="Perkecil model" aria-label="Perkecil model">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button type="button" id="btnToggleSpin" class="hud-pill hud-icon-btn" title="Jeda/putar rotasi otomatis" aria-label="Jeda atau aktifkan rotasi otomatis" aria-pressed="true">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button type="button" id="btnResetCamera" class="hud-pill hud-icon-btn" title="Reset sudut pandang" aria-label="Reset sudut pandang">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 12h3m12 0h3M12 3v3m0 12v3"/></svg>
+    </button>
+  </div>
+
+  <div id="viewerHint" class="stage-hint">
+    Geser layar untuk memutar model 3D · Cubit atau scroll untuk memperbesar
+  </div>
+
+  <!-- Panel Editorial Bawah -->
+  <section id="materiSheet" class="bottom-sheet" aria-live="polite">
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill" style="width:20%;"></div>
+    </div>
+
+    <div class="sheet-top-row">
+      <div class="sheet-meta-left">
+        <span id="materiStepNum" class="mono" style="font-size:0.76rem;font-weight:600;color:var(--pine);">01 / 05</span>
+        <span id="materiKategori" class="tag">Memuat</span>
+      </div>
+      <button type="button" id="btnToggleSheet" class="sheet-toggle-btn">Lipat Panel</button>
+    </div>
+
+    <h1 id="materiJudul" class="sheet-title">Memuat materi edukasi...</h1>
+
+    <div id="compareBar" class="compare-bar hidden" role="group" aria-label="Perbandingan kondisi organ">
+      <button type="button" id="btnCompareSehat" class="compare-btn">Kondisi Sehat</button>
+      <button type="button" id="btnCompareTerdampak" class="compare-btn">Terdampak Vape</button>
+    </div>
+
+    <div id="modelCaption" class="model-caption">Memuat keterangan model 3D...</div>
+
+    <!-- Tab Navigasi Konten -->
+    <div class="sheet-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-sheet-tab="materi" role="tab">Ringkasan</button>
+      <button type="button" class="tab-btn" data-sheet-tab="kuis" role="tab">
+        Cek Pemahaman
+        <span id="quizTabDot" class="tab-dot hidden" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="tab-btn" data-sheet-tab="sumber" role="tab">Video &amp; Sumber</button>
+    </div>
+
+    <div class="sheet-body">
+      <!-- Tab 1: Materi -->
+      <div id="tabPaneMateri">
+        <p id="materiRingkasan" class="summary-text"></p>
+        <ul id="materiPoin" class="key-points"></ul>
+        <div id="materiReviewNote" class="review-note hidden"></div>
+      </div>
+
+      <!-- Tab 2: Kuis Singkat (F13) -->
+      <div id="tabPaneKuis" class="hidden">
+        <div id="quizContainer"></div>
+      </div>
+
+      <!-- Tab 3: Video & Sumber Referensi (F6, F9) -->
+      <div id="tabPaneSumber" class="hidden">
+        <div class="media-card">
+          <div class="media-card-info">
+            <strong id="videoCardTitle">Video Edukasi</strong>
+            <span id="videoCardMeta">Siap diputar di panel overlay</span>
+          </div>
+          <button type="button" id="btnOpenVideo" class="btn btn-primary btn-sm">Buka Video</button>
+        </div>
+        <ul id="sourceListInline" class="source-list"></ul>
+        <p style="margin:0;font-size:0.76rem;color:var(--ink-muted);">
+          <strong>Kredit Aset 3D:</strong> <span id="assetCreditInline">-</span>
+        </p>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Navigasi antar materi">
+      <button type="button" id="btnPrevMateri" class="btn btn-secondary btn-sm">Sebelumnya</button>
+      <div class="nav-center">
+        <div id="navIndicator" class="nav-indicator">01 / 05</div>
+        <div id="navPips" class="nav-pips"></div>
+      </div>
+      <button type="button" id="btnNextMateri" class="btn btn-primary btn-sm">Berikutnya</button>
+    </nav>
+  </section>
+
+  <!-- Modal Overlay Video YouTube (F6) -->
+  <div id="videoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="videoModalTitle">Video Edukasi</h3>
+        <button type="button" id="btnCloseVideo" class="modal-close" aria-label="Tutup video">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="videoFrameWrap" class="video-frame-wrap"></div>
+      <div id="videoFallback"></div>
+    </div>
+  </div>
+
+  <!-- Modal Ringkasan Belajar (F12) -->
+  <div id="summaryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="summaryModalTitle">Ringkasan Sesi Belajar</h3>
+        <button type="button" id="btnCloseSummary" class="modal-close" aria-label="Tutup ringkasan">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="summaryStats" class="stat-grid"></div>
+      <div id="summaryBody"></div>
+      <div class="btn-row" style="margin-top:14px;justify-content:space-between;">
+        <button type="button" id="btnResetProgress" class="btn btn-subtle btn-sm">Ulangi dari Awal</button>
+        <div class="btn-row">
+          <button type="button" id="btnCopySummary" class="btn btn-secondary btn-sm">Salin Ringkasan</button>
+          <a href="./index.html" class="btn btn-primary btn-sm">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="overlay-screen">
+    <div class="overlay-box">
+      <div class="spinner"></div>
+      <h2>Menyiapkan Mode 3D</h2>
+      <p id="loadingText">Memuat konfigurasi materi dan ruang 3D...</p>
+    </div>
+  </div>
+
+  <script src="./js/config-loader.js"></script>
+  <script src="./js/progress-tracker.js"></script>
+  <script src="./js/ui-components.js"></script>
+  <script type="module" src="./js/viewer-app.js"></script>
+</body>
+</html>

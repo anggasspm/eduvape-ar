@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Panduan &amp; Bantuan Kamera — EduVape AR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="page-wrap page-wrap-narrow">
+    <header class="masthead">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">EV</span>
+        <span class="brand-text">
+          <span class="brand-name">Panduan &amp; Bantuan</span>
+          <span class="brand-sub">EduVape AR · F8</span>
+        </span>
+      </a>
+      <a href="./index.html" class="btn btn-secondary btn-sm">Kembali ke Beranda</a>
+    </header>
+
+    <div id="inAppBanner" class="banner banner-warning hidden" role="alert"></div>
+
+    <!-- Diagnostik Kesiapan Perangkat Otomatis -->
+    <section class="card">
+      <h2>Status Kesiapan Browser Anda</h2>
+      <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary);">
+        Pemeriksaan otomatis terhadap browser yang sedang Anda gunakan untuk menjalankan WebAR:
+      </p>
+      <div class="diag-grid" id="diagGrid">
+        <div class="diag-cell">
+          <span class="diag-label">Koneksi Aman</span>
+          <span class="diag-value" id="diagHttps">Memeriksa...</span>
+        </div>
+        <div class="diag-cell">
+          <span class="diag-label">Dukungan Kamera</span>
+          <span class="diag-value" id="diagCamera">Memeriksa...</span>
+        </div>
+        <div class="diag-cell">
+          <span class="diag-label">Tipe Browser</span>
+          <span class="diag-value" id="diagBrowser">Memeriksa...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Mengizinkan Akses Kamera</h2>
+      <div class="two-col">
+        <div>
+          <h3>Android (Google Chrome)</h3>
+          <ol class="step-list">
+            <li><span class="step-num">01</span><span>Pastikan tautan dibuka di <strong>Google Chrome</strong>, bukan browser bawaan WhatsApp atau Instagram.</span></li>
+            <li><span class="step-num">02</span><span>Saat muncul permintaan kamera, pilih <strong>Izinkan (Allow)</strong>.</span></li>
+            <li><span class="step-num">03</span><span>Jika sempat ditolak: ketuk ikon <strong>pengaturan situs / gembok</strong> di kiri URL &rarr; <strong>Izin</strong> &rarr; aktifkan <strong>Kamera</strong> &rarr; muat ulang halaman.</span></li>
+          </ol>
+        </div>
+        <div>
+          <h3>iPhone / iPad (Safari iOS)</h3>
+          <ol class="step-list">
+            <li><span class="step-num">01</span><span>Buka tautan menggunakan aplikasi <strong>Safari</strong> bawaan iOS untuk stabilitas WebAR terbaik.</span></li>
+            <li><span class="step-num">02</span><span>Tekan <strong>Izinkan (Allow)</strong> saat Safari meminta izin kamera.</span></li>
+            <li><span class="step-num">03</span><span>Jika terblokir: ketuk ikon <strong>AA</strong> di kiri alamat URL &rarr; <strong>Pengaturan Situs Web</strong> &rarr; ubah <strong>Kamera</strong> ke <strong>Izinkan</strong> &rarr; muat ulang.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Jika Tautan Terbuka dari Aplikasi Chat / Media Sosial</h2>
+      <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-secondary);">
+        Browser bawaan WhatsApp, Instagram, TikTok, atau LINE sering membatasi akses kamera WebAR secara otomatis.
+      </p>
+      <ul class="key-points">
+        <li>Ketuk ikon menu <strong>titik tiga (⋮)</strong> di kanan atas atau tombol <strong>Bagikan</strong> di bagian bawah layar.</li>
+        <li>Pilih <strong>Buka di Chrome</strong> (Android) atau <strong>Buka di Safari</strong> (iOS).</li>
+        <li>Apabila kamera tetap tidak tersedia, seluruh materi 3D dan kuis tetap dapat diakses lewat <strong>Mode 3D Tanpa Kamera</strong>.</li>
+      </ul>
+      <div class="btn-row" style="margin-top:14px;">
+        <a href="./ar.html" class="btn btn-primary btn-sm">Buka Mode Kamera AR</a>
+        <a href="./viewer.html" class="btn btn-secondary btn-sm">Buka Mode 3D Tanpa Kamera</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Tips Deteksi Kartu Target yang Stabil</h2>
+      <ul class="key-points">
+        <li>Pastikan pencahayaan ruangan cukup terang dan tidak menimbulkan bayangan pekat pada kartu.</li>
+        <li>Jaga jarak kamera sekitar <strong>20–40 cm</strong> agar seluruh bingkai gambar target masuk ke layar.</li>
+        <li>Cetak kartu menggunakan kertas <strong>matte / doff</strong> (hindari laminasi mengkilap yang memantulkan lampu).</li>
+        <li>Jika target sempat terlepas dari kamera, <strong>posisi materi terakhir tetap tersimpan</strong>. Cukup arahkan kamera kembali ke kartu.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Privasi &amp; Etika Penelitian</h2>
+      <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">
+        Kamera hanya digunakan secara lokal di perangkat Anda untuk mendeteksi gambar target AR. Media ini <strong>tidak merekam video, tidak mengambil foto, tidak mengunggah gambar ke server, dan tidak mengumpulkan data identitas responden</strong>. Catatan progres belajar tersimpan anonim hanya di perangkat Anda.
+      </p>
+    </section>
+  </main>
+
+  <script src="./js/config-loader.js"></script>
+  <script>
+    (function initHelpDiagnostics() {
+      const { renderInAppBanner, detectInAppBrowser, checkSecureCameraContext } = window.EduVapeConfig;
+      renderInAppBanner(document.getElementById("inAppBanner"));
+
+      const cam = checkSecureCameraContext();
+      const inApp = detectInAppBrowser();
+
+      const elHttps = document.getElementById("diagHttps");
+      elHttps.textContent = cam.isSecure ? "Aman (HTTPS / Localhost)" : "Belum HTTPS";
+      elHttps.className = `diag-value ${cam.isSecure ? "diag-ok" : "diag-warn"}`;
+
+      const elCam = document.getElementById("diagCamera");
+      elCam.textContent = cam.hasMediaDevices ? "API Kamera Tersedia" : "Tidak Didukung";
+      elCam.className = `diag-value ${cam.hasMediaDevices ? "diag-ok" : "diag-warn"}`;
+
+      const elBr = document.getElementById("diagBrowser");
+      elBr.textContent = inApp.isInApp ? `In-App (${inApp.appName})` : "Browser Standar (Optimal)";
+      elBr.className = `diag-value ${inApp.isInApp ? "diag-warn" : "diag-ok"}`;
+    })();
+  </script>
+</body>
+</html>

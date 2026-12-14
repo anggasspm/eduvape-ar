@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EduVape AR — Media Edukasi Pencegahan Rokok Elektrik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="page-wrap">
+    <header class="masthead">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">EV</span>
+        <span class="brand-text">
+          <span class="brand-name" id="appTitle">EduVape AR</span>
+          <span class="brand-sub">Media Intervensi WebAR</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="./kartu-target.html" class="btn btn-subtle btn-sm">Kartu Cetak</a>
+        <a href="./bantuan.html" class="btn btn-secondary btn-sm">Panduan</a>
+      </nav>
+    </header>
+
+    <!-- Deteksi otomatis browser bawaan aplikasi chat/sosial media (F8) -->
+    <div id="inAppBanner" class="banner banner-warning hidden" role="alert"></div>
+
+    <!-- Peringatan koneksi non-HTTPS -->
+    <div id="httpsBanner" class="banner banner-danger hidden" role="alert">
+      <h4>Koneksi Belum Menggunakan HTTPS</h4>
+      <p>Browser ponsel hanya mengizinkan kamera AR pada tautan <strong>HTTPS</strong>. Untuk mencoba seluruh materi sekarang, gunakan <strong>Mode 3D Tanpa Kamera</strong>.</p>
+    </div>
+
+    <section class="hero-grid">
+      <div>
+        <span class="eyebrow">Edukasi Kesehatan Remaja · Tanpa Instalasi</span>
+        <h1 class="hero-title" id="heroSubtitle">
+          Media Edukasi Augmented Reality Pencegahan Rokok Elektrik (Vape) bagi Remaja
+        </h1>
+        <p class="hero-lead">
+          Pahami kandungan aerosol vape, bandingkan ilustrasi 3D organ sehat dan terdampak, serta pelajari strategi pencegahan berbasis sumber ilmiah Kemenkes RI, WHO, dan CDC langsung dari browser ponsel Anda.
+        </p>
+        <div class="btn-row">
+          <a href="./ar.html" class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            Mulai Kamera AR
+          </a>
+          <a href="./viewer.html" class="btn btn-secondary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Mode 3D Tanpa Kamera
+          </a>
+        </div>
+
+        <!-- Ringkasan Progres Anonim (F12) -->
+        <div id="landingProgress" class="progress-banner">
+          <div class="progress-banner-stat">
+            <span class="tag tag-pine" id="progressBadge">0 / 5 Selesai</span>
+            <span id="progressSummaryText">Mulai dari materi pertama atau lanjutkan sesi terakhir.</span>
+          </div>
+          <button type="button" id="btnResetLandingProgress" class="btn btn-subtle btn-xs hidden">Reset Progres</button>
+        </div>
+      </div>
+
+      <aside class="hero-figure">
+        <div class="hero-figure-frame">
+          <img src="./assets/targets/target-ar.svg" alt="Pratinjau gambar target AR EduVape" />
+        </div>
+        <div class="hero-figure-cap">
+          <span>FIG. 01 — TARGET AR CETAK</span>
+          <a href="./kartu-target.html">Cetak Kartu &rarr;</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h2>Alur Penggunaan</h2>
+        <span class="section-meta">4 LANGKAH SINGKAT</span>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-index">01</span>
+          <strong>Siapkan Kartu Target</strong>
+          <p>Gunakan kartu target cetak dari peneliti atau cetak langsung lewat halaman Kartu Target.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-index">02</span>
+          <strong>Izinkan Kamera</strong>
+          <p>Buka di Chrome (Android) atau Safari (iOS), lalu setujui izin akses kamera lokal.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-index">03</span>
+          <strong>Pindai &amp; Bandingkan</strong>
+          <p>Arahkan kamera ke kartu. Gunakan sakelar Sehat dan Terdampak untuk melihat perbandingan 3D.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-index">04</span>
+          <strong>Jelajahi &amp; Uji Paham</strong>
+          <p>Pindah antar materi dengan Next/Back, buka video &amp; referensi, lalu jawab kuis singkat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h2>Daftar Materi Edukasi</h2>
+        <span class="section-meta"><span id="materiCount">0</span> TOPIK · 1 TARGET AR</span>
+      </div>
+      <ul id="topicPreviewList" class="toc-list">
+        <li class="toc-item">
+          <span class="toc-num">--</span>
+          <div class="toc-body"><strong>Memuat daftar materi...</strong></div>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <span id="privacyNote">
+        Media ini tidak mengumpulkan data pribadi dan tidak merekam atau mengunggah gambar dari kamera perangkat Anda.
+      </span>
+      <div class="nav-links">
+        <a href="./kartu-target.html">Kartu Target &amp; QR</a>
+        <span>·</span>
+        <a href="./bantuan.html">Bantuan Izin Kamera</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./js/config-loader.js"></script>
+  <script src="./js/progress-tracker.js"></script>
+  <script>
+    (async function initLanding() {
+      const { loadMateriConfig, renderInAppBanner, checkSecureCameraContext, escapeHtml } = window.EduVapeConfig;
+      const Progress = window.EduVapeProgress;
+
+      renderInAppBanner(document.getElementById("inAppBanner"));
+
+      const camCheck = checkSecureCameraContext();
+      if (!camCheck.isSecure) {
+        document.getElementById("httpsBanner").classList.remove("hidden");
+      }
+
+      function renderLandingContent(cfg) {
+        const list = cfg.materi || [];
+        const sum = Progress.getSummary(list);
+        const visitedSet = new Set(sum.visitedIds);
+
+        document.getElementById("materiCount").textContent = String(list.length);
+        document.getElementById("progressBadge").textContent = `${sum.visitedCount} / ${sum.totalMateri} Dibaca`;
+
+        const resetBtn = document.getElementById("btnResetLandingProgress");
+        if (sum.visitedCount > 0 || sum.quizAnswered > 0) {
+          document.getElementById("progressSummaryText").textContent =
+            `Kuis benar: ${sum.quizCorrect}/${sum.quizTotal}. Progres tersimpan lokal & anonim.`;
+          resetBtn.classList.remove("hidden");
+        } else {
+          document.getElementById("progressSummaryText").textContent =
+            "Belum ada materi dibuka. Mulai lewat kamera AR atau mode 3D tanpa kamera.";
+          resetBtn.classList.add("hidden");
+        }
+
+        const ul = document.getElementById("topicPreviewList");
+        ul.innerHTML = list
+          .map((m, i) => {
+            const num = String(i + 1).padStart(2, "0");
+            const isDone = visitedSet.has(m.id);
+            const q = sum.quizAnswers[m.id];
+            return `
+              <li class="toc-item">
+                <span class="toc-num ${isDone ? "done" : ""}">${num}</span>
+                <div class="toc-body">
+                  <strong>${escapeHtml(m.judul)}</strong>
+                  <div class="toc-meta">
+                    <span class="tag">${escapeHtml(m.kategori)}</span>
+                    ${m.model?.modePerbandingan ? '<span class="tag tag-vermilion">Sehat vs Terdampak</span>' : ""}
+                    ${isDone ? '<span class="tag tag-pine">Sudah Dibaca</span>' : ""}
+                    ${q && q.correct ? '<span class="tag tag-pine">Kuis Benar</span>' : ""}
+                  </div>
+                </div>
+                <div class="toc-action">
+                  <a href="./viewer.html?materi=${i + 1}" class="btn btn-secondary btn-sm">Buka</a>
+                </div>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      try {
+        const cfg = await loadMateriConfig();
+        if (cfg.app?.judul) document.getElementById("appTitle").textContent = cfg.app.judul;
+        if (cfg.app?.subjudul) document.getElementById("heroSubtitle").textContent = cfg.app.subjudul;
+        if (cfg.app?.catatanPrivasi) document.getElementById("privacyNote").textContent = cfg.app.catatanPrivasi;
+
+        renderLandingContent(cfg);
+
+        document.getElementById("btnResetLandingProgress").addEventListener("click", () => {
+          Progress.resetProgress();
+          renderLandingContent(cfg);
+        });
+      } catch (err) {
+        document.getElementById("topicPreviewList").innerHTML = `
+          <li class="toc-item">
+            <span class="toc-num">!</span>
+            <div class="toc-body">
+              <strong style="color:var(--vermilion);">Gagal memuat materi</strong>
+              <div class="toc-meta">${escapeHtml(err.message)}</div>
+            </div>
+          </li>
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>
