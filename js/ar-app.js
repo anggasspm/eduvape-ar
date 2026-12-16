@@ -32,6 +32,8 @@
   const btnZoomOut = document.getElementById("btnArScaleDown");
   const btnToggleSpin = document.getElementById("btnArToggleSpin");
 
+  const SPIN_ANIMATION = "property: rotation; from: 0 0 0; to: 0 360 0; loop: true; dur: 14000; easing: linear";
+
   let uiController = null;
   let arModelEntity = null;
   let arSpinEntity = null;
@@ -114,7 +116,7 @@
     isSpinning = !isSpinning;
     if (arSpinEntity) {
       if (isSpinning) {
-        arSpinEntity.setAttribute("animation", "property: rotation; from: 90 0 0; to: 90 360 0; loop: true; dur: 14000; easing: linear");
+        arSpinEntity.setAttribute("animation", SPIN_ANIMATION);
       } else {
         arSpinEntity.removeAttribute("animation");
       }
@@ -131,11 +133,19 @@
   if (btnToggleSpin) btnToggleSpin.addEventListener("click", toggleSpin);
 
   async function fileExists(path) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
     try {
-      const res = await fetch(path, { method: "HEAD", cache: "no-store" });
+      const res = await fetch(path, {
+        method: "HEAD",
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined,
+      });
       return res.ok;
     } catch (_) {
       return false;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
@@ -149,24 +159,23 @@
     });
   }
 
-  function ensureMindArCompilerLoaded() {
-    return new Promise((resolve, reject) => {
-      if (window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.Compiler) {
-        resolve();
-        return;
+  async function ensureMindArCompilerLoaded() {
+    if (window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.Compiler) {
+      return window.MINDAR.IMAGE.Compiler;
+    }
+    try {
+      const mod = await import("https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js");
+      const Compiler = mod?.Compiler || window.MINDAR?.IMAGE?.Compiler;
+      if (!Compiler) {
+        throw new Error("Kompilator MindAR tidak tersedia di browser ini.");
       }
-      const script = document.createElement("script");
-      script.src = "https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/dist/mindar-image.prod.js";
-      script.onload = () => {
-        if (window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.Compiler) {
-          resolve();
-        } else {
-          reject(new Error("Kompilator MindAR tidak tersedia di browser ini."));
-        }
-      };
-      script.onerror = () => reject(new Error("Gagal memuat kompilator MindAR dari CDN (periksa koneksi internet)."));
-      document.head.appendChild(script);
-    });
+      window.MINDAR = window.MINDAR || {};
+      window.MINDAR.IMAGE = window.MINDAR.IMAGE || {};
+      window.MINDAR.IMAGE.Compiler = Compiler;
+      return Compiler;
+    } catch (err) {
+      throw new Error(`Gagal memuat kompilator MindAR dari CDN (${err?.message || "periksa koneksi internet"}).`);
+    }
   }
 
   async function compileTargetInBrowser(previewImagePath) {
@@ -233,8 +242,8 @@
           <a-entity
             id="arModelSpin"
             position="0 0 0.25"
-            rotation="90 0 0"
-            animation="property: rotation; from: 90 0 0; to: 90 360 0; loop: true; dur: 14000; easing: linear"
+            rotation="0 0 0"
+            animation="${SPIN_ANIMATION}"
           >
             <a-entity
               id="arModelEntity"
@@ -253,12 +262,34 @@
     arModelEntity = document.getElementById("arModelEntity");
     arSpinEntity = document.getElementById("arModelSpin");
 
+    let arInitSettled = false;
+    const arInitTimer = setTimeout(() => {
+      if (arInitSettled) return;
+      arInitSettled = true;
+      showOverlayMessage({
+        title: "Kamera AR Terlalu Lama Merespons",
+        htmlBody: `
+          <p>Inisialisasi kamera atau target AR melebihi batas waktu. Pastikan izin kamera sudah diberikan dan koneksi stabil.</p>
+          <p>Anda dapat mencoba lagi atau menggunakan <strong>Mode 3D Tanpa Kamera</strong>.</p>
+        `,
+        actionsHtml: `
+          <button type="button" class="btn btn-primary" onclick="window.location.reload()">Coba Lagi</button>
+          <a href="./viewer.html" class="btn btn-ghost-dark">Buka Mode 3D Tanpa Kamera</a>
+          <a href="./bantuan.html" class="btn btn-ghost-dark">Panduan Izin Kamera</a>
+        `,
+      });
+    }, 20000);
+
     sceneEl.addEventListener("arReady", () => {
+      arInitSettled = true;
+      clearTimeout(arInitTimer);
       hideOverlay();
       updateTrackingStatus(false);
     });
 
     sceneEl.addEventListener("arError", (ev) => {
+      arInitSettled = true;
+      clearTimeout(arInitTimer);
       console.error("MindAR error:", ev);
       showOverlayMessage({
         title: "Kamera AR Tidak Dapat Diakses",
@@ -286,7 +317,11 @@
     showOverlayMessage({
       title: "Gagal Memuat Data Materi",
       htmlBody: `<p>${escapeHtml(err.message)}</p>`,
-      actionsHtml: `<a href="./index.html" class="btn btn-primary">Kembali ke Beranda</a>`,
+      actionsHtml: `
+        <button type="button" class="btn btn-primary" onclick="window.location.reload()">Coba Lagi</button>
+        <a href="./viewer.html" class="btn btn-ghost-dark">Buka Mode 3D Tanpa Kamera</a>
+        <a href="./index.html" class="btn btn-ghost-dark">Kembali ke Beranda</a>
+      `,
     });
     return;
   }

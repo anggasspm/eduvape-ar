@@ -199,18 +199,23 @@
       });
 
       // Kompilator MindAR langsung di browser (1 klik unduh target.mind)
-      function loadMindArScript() {
-        return new Promise((resolve, reject) => {
-          if (window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.Compiler) {
-            resolve();
-            return;
+      async function loadMindArScript() {
+        if (window.MINDAR && window.MINDAR.IMAGE && window.MINDAR.IMAGE.Compiler) {
+          return window.MINDAR.IMAGE.Compiler;
+        }
+        try {
+          const mod = await import("https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js");
+          const Compiler = mod?.Compiler || window.MINDAR?.IMAGE?.Compiler;
+          if (!Compiler) {
+            throw new Error("Kompilator MindAR tidak tersedia di browser ini.");
           }
-          const s = document.createElement("script");
-          s.src = "https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/dist/mindar-image.prod.js";
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error("Gagal memuat kompilator MindAR dari CDN (periksa koneksi internet)."));
-          document.head.appendChild(s);
-        });
+          window.MINDAR = window.MINDAR || {};
+          window.MINDAR.IMAGE = window.MINDAR.IMAGE || {};
+          window.MINDAR.IMAGE.Compiler = Compiler;
+          return Compiler;
+        } catch (err) {
+          throw new Error(`Gagal memuat kompilator MindAR dari CDN (${err?.message || "periksa koneksi internet"}).`);
+        }
       }
 
       btnCompileMind.addEventListener("click", async () => {

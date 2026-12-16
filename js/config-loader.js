@@ -10,10 +10,33 @@
   const STORAGE_KEY_COMPARE = "eduvape_compare_state";
 
   async function loadMateriConfig(url = "./data/materi.json") {
-    const res = await fetch(url, { cache: "no-store" });
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+
+    let res;
+    try {
+      res = await fetch(url, {
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined,
+      });
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        throw new Error("Waktu tunggu habis saat memuat data materi. Periksa koneksi atau status port forwarding.");
+      }
+      throw new Error("Gagal terhubung ke server untuk memuat data materi. Jika memakai VS Code Ports, pastikan Port Visibility diatur ke Public atau coba muat ulang.");
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+
     if (!res.ok) {
       throw new Error(`Gagal memuat berkas materi (${res.status}). Pastikan dijalankan melalui server HTTP/HTTPS.`);
     }
+
+    const contentType = res.headers.get("content-type") || "";
+    if (contentType.includes("text/html")) {
+      throw new Error("Server mengembalikan halaman HTML alih-alih JSON materi. Jika memakai VS Code Ports, pastikan Port Visibility sudah Public.");
+    }
+
     const data = await res.json();
     if (!data || !Array.isArray(data.materi) || data.materi.length === 0) {
       throw new Error("Format data/materi.json tidak valid atau daftar materi kosong.");
